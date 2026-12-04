@@ -256,6 +256,7 @@ def isi_ringkasan(
                 [
                     ["Tim", "Green Pixel", "Subtema", "Lingkungan"],
                     ["Ketua", "Yudistyo Herlambang", "Anggota", "Riyan Aditya"],
+                    ["", "", "Anggota", "Fathuddin Zaki"],
                     ["Kampus", "Universitas Teknokrat Indonesia", "Model", "MobileNetV2"],
                 ],
                 [22 * mm, 58 * mm, 22 * mm, 58 * mm],
