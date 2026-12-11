@@ -215,6 +215,65 @@ GAYA = """
         text-transform: uppercase;
         margin: 0.55rem 0 0.25rem;
     }
+    .eco-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+        gap: 1.25rem;
+        align-items: stretch;
+        margin: 1.1rem 0 1.5rem;
+    }
+    .eco-hero-main,
+    .eco-hero-side {
+        background:
+            linear-gradient(135deg, rgba(255,255,255,0.98), rgba(245,248,240,0.96));
+        border: 1px solid var(--eco-line);
+        border-radius: 1.25rem;
+        box-shadow: var(--eco-shadow);
+        min-height: 150px;
+    }
+    .eco-hero-main {
+        padding: 1.35rem 1.5rem;
+    }
+    .eco-hero-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1.25rem 1.35rem;
+        border-left: 4px solid #d2aa57;
+    }
+    .eco-hero-kicker {
+        color: var(--eco-green);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+    .eco-hero-title {
+        color: var(--eco-ink);
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        font-weight: 760;
+        margin: 0.45rem 0 0.6rem;
+    }
+    .eco-hero-copy {
+        color: var(--eco-muted);
+        max-width: 48rem;
+        line-height: 1.6;
+    }
+    .eco-hero-stat {
+        color: var(--eco-ink);
+        font-size: 2rem;
+        line-height: 1;
+        font-weight: 780;
+        letter-spacing: -0.04em;
+    }
+    .eco-hero-stat-label {
+        color: var(--eco-muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-top: 0.45rem;
+    }
     .eco-insight {
         height: auto;
         min-height: 132px;
@@ -289,6 +348,9 @@ GAYA = """
         [data-testid="stMain"] .block-container {
             padding: 1.25rem 1rem 2.25rem;
         }
+        .eco-hero {
+            grid-template-columns: 1fr;
+        }
         h1 {
             font-size: clamp(1.8rem, 8vw, 2.1rem) !important;
         }
@@ -349,22 +411,18 @@ def muat_data() -> tuple[dict, dict, pd.DataFrame]:
         raise ValueError("Manifest berisi kelas yang tidak dikenal.")
     if not manifest["split"].isin({"train", "val", "test"}).all():
         raise ValueError("Manifest berisi nama split yang tidak dikenal.")
-    manifest = manifest[manifest["sumber"] == "gd_v2"].copy()
+    manifest = manifest[manifest["sumber"].isin({"gd_v2", "taco"})].copy()
     if manifest.empty:
-        raise ValueError("Manifest tidak berisi data sumber GD V2.")
+        raise ValueError("Manifest tidak berisi data sumber publik GD V2 atau TACO.")
     return analisis, metrik, manifest
 
 
 def hitung_cakupan_metrik(metrik: dict, manifest: pd.DataFrame) -> bool:
     jumlah_latih = sum(metrik.get("jumlah_foto_latih_per_sumber", {}).values())
-    jumlah_latih_manifest = int((manifest["split"] == "train").sum())
     evaluasi = metrik.get("evaluasi_dataset_publik") or {}
     jumlah_uji = int(evaluasi.get("jumlah_foto_uji", 0))
     jumlah_uji_manifest = int((manifest["split"] == "test").sum())
-    return (
-        jumlah_latih == jumlah_latih_manifest
-        and jumlah_uji == jumlah_uji_manifest
-    )
+    return 0 < jumlah_latih <= int((manifest["split"] == "train").sum()) and jumlah_uji == jumlah_uji_manifest
 
 
 def siapkan_gambar(file_gambar) -> tuple[Image.Image, np.ndarray, Image.Image]:
@@ -424,10 +482,32 @@ def tampilkan_ikhtisar(analisis: dict, metrik: dict, manifest: pd.DataFrame) -> 
 
     data_asal = analisis["dataset_asal"]
     evaluasi = metrik["evaluasi_dataset_publik"]
+    jumlah_terpilih = len(manifest)
+    jumlah_latih = sum(
+        metrik.get("jumlah_foto_latih_per_sumber", {}).values()
+    )
+    st.markdown(
+        '<div class="eco-hero">'
+        '<div class="eco-hero-main">'
+        '<div class="eco-hero-kicker">EcoLens AI / Pemilahan sampah</div>'
+        '<div class="eco-hero-title">Mengenali enam kategori sampah dari satu foto.</div>'
+        '<div class="eco-hero-copy">Model dievaluasi pada foto publik dan disajikan sebagai alat bantu edukasi, bukan penilaian akhir untuk kondisi lapangan kampus.</div>'
+        '</div>'
+        f'<div class="eco-hero-side">'
+        f'<div class="eco-hero-stat">{evaluasi["accuracy"]:.1%}</div>'
+        '<div class="eco-hero-stat-label">Accuracy pada foto uji publik</div>'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     kolom = st.columns(3)
-    kolom[0].metric("Foto uji", f"{evaluasi['jumlah_foto_uji']:,}")
+    kolom[0].metric("Foto uji publik", f"{evaluasi['jumlah_foto_uji']:,}")
     kolom[1].metric("Accuracy", f"{evaluasi['accuracy']:.1%}")
     kolom[2].metric("Macro F1", f"{evaluasi['macro_avg']['f1']:.1%}")
+    st.caption(
+        f"{jumlah_latih:,} foto dipakai untuk pelatihan · "
+        f"{jumlah_terpilih:,} foto tersedia pada manifest publik GD V2 dan TACO."
+    )
 
     st.markdown('<div class="eco-section-label">TEMUAN YANG DIHITUNG</div>', unsafe_allow_html=True)
     insight_kolom = st.columns(len(analisis["insight_terhitung"]))
@@ -546,7 +626,7 @@ def tampilkan_evaluasi(metrik: dict, manifest: pd.DataFrame) -> None:
     ringkas = st.columns(3)
     ringkas[0].metric("Akurasi", f"{evaluasi['accuracy']:.1%}")
     ringkas[1].metric("F1 makro", f"{evaluasi['macro_avg']['f1']:.1%}")
-    ringkas[2].metric("Foto uji Kaggle", f"{evaluasi['jumlah_foto_uji']:,}")
+    ringkas[2].metric("Foto uji publik", f"{evaluasi['jumlah_foto_uji']:,}")
 
     tabel_kelas = (
         pd.DataFrame(evaluasi["per_kelas"])
@@ -648,6 +728,10 @@ def tampilkan_evaluasi(metrik: dict, manifest: pd.DataFrame) -> None:
 def tampilkan_klasifikasi() -> None:
     label_bagian("03 / Coba model")
     st.header("Coba model dengan satu foto")
+    st.caption(
+        "Gunakan foto tunggal yang jelas. Hasil model merupakan bantuan prediksi "
+        "dan perlu dicek ulang oleh pengguna."
+    )
 
     penyimpanan_aktif = simpan_lokal_aktif()
     kiri = st.container()
@@ -909,6 +993,10 @@ def tampilkan_info_model(analisis: dict) -> None:
         st.markdown(f"[Buka sumber dataset]({sumber['url']})")
         st.write(f"Lisensi yang dicantumkan sumber: {sumber['lisensi']}.")
         st.write(sumber["peran"])
+        st.write(
+            "Pelatihan juga memakai subset berlabel tunggal dari TACO. "
+            "Gambar TACO dengan anotasi lintas kelas diabaikan."
+        )
     with kolom_model:
         st.subheader("Model")
         st.write("MobileNetV2 dengan bobot awal ImageNet.")
