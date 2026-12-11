@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 import random
 import sys
 from collections import Counter
@@ -36,6 +37,68 @@ KOLOM_CONTOH = (
     "perlu_verifikasi",
     "sumber",
 )
+
+PEMETAAN_KATEGORI_TACO = {
+    "Aluminium blister pack": "logam",
+    "Aluminium foil": "logam",
+    "Aerosol": "logam",
+    "Drink can": "logam",
+    "Food Can": "logam",
+    "Metal bottle cap": "logam",
+    "Metal lid": "logam",
+    "Pop tab": "logam",
+    "Scrap metal": "logam",
+    "Broken glass": "kaca",
+    "Glass bottle": "kaca",
+    "Glass cup": "kaca",
+    "Glass jar": "kaca",
+    "Bottle": "kaca",
+    "Clear plastic bottle": "plastik",
+    "Crisp packet": "plastik",
+    "Disposable plastic cup": "plastik",
+    "Disposable food container": "plastik",
+    "Garbage bag": "plastik",
+    "Other plastic": "plastik",
+    "Other plastic bottle": "plastik",
+    "Other plastic container": "plastik",
+    "Other plastic cup": "plastik",
+    "Other plastic wrapper": "plastik",
+    "Plastic bottle cap": "plastik",
+    "Plastic film": "plastik",
+    "Plastic glooves": "plastik",
+    "Plastic lid": "plastik",
+    "Plastic straw": "plastik",
+    "Plastic utensils": "plastik",
+    "Polypropylene bag": "plastik",
+    "Single-use carrier bag": "plastik",
+    "Six pack rings": "plastik",
+    "Spread tub": "plastik",
+    "Squeezable tube": "plastik",
+    "Styrofoam piece": "plastik",
+    "Tupperware": "plastik",
+    "Foam cup": "residu",
+    "Foam food container": "residu",
+    "Battery": "residu",
+    "Cigarette": "residu",
+    "Rope & strings": "residu",
+    "Shoe": "residu",
+    "Carded blister pack": "residu",
+    "Corrugated carton": "kertas_kardus",
+    "Drink carton": "kertas_kardus",
+    "Egg carton": "kertas_kardus",
+    "Meal carton": "kertas_kardus",
+    "Normal paper": "kertas_kardus",
+    "Magazine paper": "kertas_kardus",
+    "Other carton": "kertas_kardus",
+    "Paper bag": "kertas_kardus",
+    "Paper cup": "kertas_kardus",
+    "Paper straw": "kertas_kardus",
+    "Pizza box": "kertas_kardus",
+    "Tissues": "kertas_kardus",
+    "Toilet tube": "kertas_kardus",
+    "Wrapping paper": "kertas_kardus",
+    "Food waste": "organik",
+}
 
 
 def cari_folder_dataset(folder_yang_diberikan: Path | None = None) -> Path:
@@ -158,6 +221,53 @@ def ambil_foto_publik(folder_dataset: Path, max_publik: int) -> list[dict[str, s
     return hasil
 
 
+def ambil_foto_taco(folder_taco: Path) -> tuple[list[dict[str, str]], int, int]:
+    """Petakan anotasi TACO tunggal ke kelas EcoLens; gambar ambigu diabaikan."""
+    path_anotasi = folder_taco / "data" / "annotations.json"
+    folder_gambar = folder_taco / "data"
+    if not path_anotasi.is_file():
+        raise FileNotFoundError(f"Anotasi TACO tidak ditemukan: {path_anotasi}")
+
+    with path_anotasi.open("r", encoding="utf-8") as file_json:
+        anotasi_coco = json.load(file_json)
+
+    nama_kategori = {
+        kategori["id"]: kategori["name"]
+        for kategori in anotasi_coco.get("categories", [])
+    }
+    anotasi_per_gambar: dict[int, list[str]] = {}
+    for anotasi in anotasi_coco.get("annotations", []):
+        kategori = nama_kategori.get(anotasi["category_id"])
+        kelas = PEMETAAN_KATEGORI_TACO.get(kategori)
+        if kelas:
+            anotasi_per_gambar.setdefault(anotasi["image_id"], set()).add(kelas)
+
+    hasil = []
+    jumlah_ambigu = 0
+    jumlah_gambar_ada = 0
+    for gambar in anotasi_coco.get("images", []):
+        kelas_unik = anotasi_per_gambar.get(gambar["id"], set())
+        if len(kelas_unik) != 1:
+            if kelas_unik:
+                jumlah_ambigu += 1
+            continue
+
+        path_foto = folder_gambar / gambar["file_name"]
+        if not path_foto.is_file():
+            continue
+        jumlah_gambar_ada += 1
+        kelas = next(iter(kelas_unik))
+        hasil.append(
+            {
+                "path": path_foto.relative_to(DATA_DIR.parent).as_posix(),
+                "kelas": kelas,
+                "sumber": "taco",
+                "group_id": f"taco:image:{gambar['id']}",
+            }
+        )
+    return hasil, jumlah_ambigu, jumlah_gambar_ada
+
+
 def ambil_foto_kampus() -> tuple[list[dict[str, str]], int]:
     """Baca foto_latih; pola nama valid membagi foto dengan ID objek."""
     folder_latih = RAW_DIR / "foto_latih"
@@ -237,7 +347,7 @@ def cetak_distribusi(baris: list[dict[str, str]]) -> None:
             f"  {kelas}: "
             + ", ".join(
                 f"{sumber}={jumlah.get((kelas, sumber), 0)}"
-                for sumber in ("gd_v2", "trashnet", "kampus")
+                for sumber in ("gd_v2", "trashnet", "taco", "kampus")
             )
         )
 
@@ -249,12 +359,25 @@ def cetak_distribusi(baris: list[dict[str, str]]) -> None:
             )
 
 
-def jalankan(folder_dataset: Path | None, max_publik: int) -> Path:
+def jalankan(
+    folder_dataset: Path | None,
+    max_publik: int,
+    sertakan_taco: bool = False,
+) -> Path:
     if max_publik < 1:
         raise ValueError("--max-publik harus minimal 1.")
 
     folder = cari_folder_dataset(folder_dataset)
     baris = ambil_foto_publik(folder, max_publik)
+    if sertakan_taco:
+        baris_taco, jumlah_ambigu, jumlah_taco = ambil_foto_taco(
+            DATA_DIR / "TACO"
+        )
+        baris.extend(baris_taco)
+        print(
+            f"TACO: {jumlah_taco} gambar berlabel tunggal dipakai; "
+            f"{jumlah_ambigu} gambar multi-kelas diabaikan."
+        )
     foto_kampus, jumlah_nama_invalid = ambil_foto_kampus()
     baris.extend(foto_kampus)
     baris = bagi_split(baris)
@@ -297,10 +420,15 @@ def main() -> int:
         default=300,
         help="Batas foto publik per kelas hasil pemetaan (default: 300).",
     )
+    parser.add_argument(
+        "--include-taco",
+        action="store_true",
+        help="Tambahkan gambar TACO berlabel tunggal ke manifest.",
+    )
     args = parser.parse_args()
 
     try:
-        jalankan(args.dataset_dir, args.max_publik)
+        jalankan(args.dataset_dir, args.max_publik, args.include_taco)
     except (FileNotFoundError, ValueError) as kesalahan:
         print(f"ERROR: {kesalahan}", file=sys.stderr)
         return 2

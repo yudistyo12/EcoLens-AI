@@ -15,7 +15,7 @@
     {
       "pemeriksaan": "Manifest Kaggle",
       "status": "LULUS",
-      "rincian": "1800 foto; train=1260, val=270, test=270; semua path valid dan grup tidak bocor antar-split."
+      "rincian": "2763 foto; train=1934, val=415, test=414; semua path valid, isi gambar unik, dan grup tidak bocor antar-split."
     },
     {
       "pemeriksaan": "Dataset Kaggle lokal",
@@ -25,7 +25,7 @@
     {
       "pemeriksaan": "Evaluasi model",
       "status": "LULUS",
-      "rincian": "Seluruh split manifest tercakup; accuracy uji publik 90.0%, macro F1 89.9%."
+      "rincian": "Seluruh split manifest tercakup; accuracy uji publik 80.4%, macro F1 82.4%."
     },
     {
       "pemeriksaan": "Model ONNX",
@@ -50,7 +50,7 @@
     {
       "pemeriksaan": "Ringkasan proyek PDF maksimal tiga halaman",
       "status": "PERLU_TIM",
-      "rincian": "PDF tersedia; tim harus melengkapi placeholder nama dan memastikan dokumen maksimal tiga halaman."
+      "rincian": "Tim harus menyiapkan dan memverifikasi deliverable ini."
     },
     {
       "pemeriksaan": "Tautan video demo",
@@ -61,11 +61,6 @@
       "pemeriksaan": "Surat pernyataan orisinalitas bertanda tangan",
       "status": "PERLU_TIM",
       "rincian": "Tim harus menyiapkan dan memverifikasi deliverable ini."
-    },
-    {
-      "pemeriksaan": "Rekomendasi final",
-      "status": "PERLU_TIM",
-      "rincian": "Tinjau kandidat berbasis metrik lalu tulis rekomendasi final tim."
     }
   ]
 }

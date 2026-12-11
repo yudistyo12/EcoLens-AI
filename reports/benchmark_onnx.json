@@ -1,15 +1,15 @@
 {
   "format": "ecolens_onnx_benchmark_v1",
-  "waktu_pengukuran": "2026-11-25T00:48:10+07:00",
+  "waktu_pengukuran": "2026-12-11T19:56:13+07:00",
   "provider": "CPUExecutionProvider",
   "prosesor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
-  "jumlah_foto_uji": 270,
+  "jumlah_foto_uji": 414,
   "jumlah_foto_pemanasan": 10,
-  "rata_rata_ms": 5.462158147996956,
-  "median_ms": 5.024550002417527,
-  "p95_ms": 8.081934997244387,
+  "rata_rata_ms": 5.435769565228136,
+  "median_ms": 5.068199999186618,
+  "p95_ms": 7.344629999806784,
   "cakupan_waktu": "Hanya sesi inferensi ONNX; dekode, resize, dan normalisasi gambar tidak dihitung.",
   "model_bytes": 8899023,
-  "model_sha256": "7af15d30501359fd415ba2f161a94b78b4266ff65b71217597e7ea703d3423e2",
-  "manifest_sha256": "8a4190f2d7fb7fbce150638c46efb76747614d7127ce6d45ae595e6f0404390b"
+  "model_sha256": "5beba18e2eea197df71e1236c867b5effa11ea60ce773c9bf88cd0fa5a43a18e",
+  "manifest_sha256": "413913bf6d57cb597221e3753c1bb2a6e8ecbcfb79945fd76ebc4ac6e0ec9c70"
 }

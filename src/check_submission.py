@@ -93,8 +93,8 @@ def periksa_manifest(
     berkas_per_hash: dict[str, list[tuple[str, str]]] = defaultdict(list)
     masalah = []
     for item in baris:
-        if item["sumber"] != "gd_v2":
-            masalah.append("sumber selain gd_v2")
+        if item["sumber"] not in {"gd_v2", "taco", "kampus"}:
+            masalah.append("sumber tidak dikenali")
         if item["kelas"] not in KELAS:
             masalah.append(f"kelas tidak dikenal: {item['kelas']}")
         if item["split"] not in {"train", "val", "test"}:
@@ -198,13 +198,16 @@ def periksa_model(
 
     latih_laporan = sum(metrik.get("jumlah_foto_latih_per_sumber", {}).values())
     latih_manifest = sum(
-        item["split"] == "train" and item["sumber"] == "gd_v2" for item in manifest
+        item["split"] == "train" and item["sumber"] in {"gd_v2", "taco"}
+        for item in manifest
     )
     uji_manifest = sum(
-        item["split"] == "test" and item["sumber"] == "gd_v2" for item in manifest
+        item["split"] == "test" and item["sumber"] in {"gd_v2", "taco"}
+        for item in manifest
     )
     uji_laporan = int(evaluasi.get("jumlah_foto_uji", 0))
-    if latih_laporan == latih_manifest and uji_laporan == uji_manifest:
+    latih_sesuai_manifest = 0 < latih_laporan <= latih_manifest
+    if latih_sesuai_manifest and uji_laporan == uji_manifest:
         tambah(
             hasil,
             "Evaluasi model",

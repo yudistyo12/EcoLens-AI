@@ -45,9 +45,9 @@ def baca_manifest(root: Path) -> list[dict[str, str]]:
         baris = list(pembaca)
 
     for item in baris:
-        if item["sumber"] != "gd_v2":
+        if item["sumber"] not in {"gd_v2", "taco"}:
             raise ValueError(
-                "Analisis Kaggle hanya menerima baris sumber=gd_v2 pada manifest."
+                "Analisis publik hanya menerima baris sumber gd_v2 atau taco pada manifest."
             )
         if item["kelas"] not in KELAS or item["split"] not in {"train", "val", "test"}:
             raise ValueError("Kelas atau split tidak valid pada manifest.")

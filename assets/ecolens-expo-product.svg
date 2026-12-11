@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">EcoLens AI — Deteksi dan klasifikasi sampah</title>
+  <desc id="description">Ilustrasi produk EcoLens AI dengan tampilan dashboard dan pemindaian sampah.</desc>
+  <defs>
+    <linearGradient id="background" x1="120" y1="75" x2="1450" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAFAF5"/>
+      <stop offset="1" stop-color="#E9EFE4"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="845" y1="250" x2="1270" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F5EC"/>
+      <stop offset="1" stop-color="#DCE8D8"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="980" y1="340" x2="1085" y2="625" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B6D7B5"/>
+      <stop offset="1" stop-color="#4F9672"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="1190" y1="535" x2="1440" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#274C3C"/>
+      <stop offset="1" stop-color="#132D23"/>
+    </linearGradient>
+    <filter id="shadow" x="440" y="56" width="1135" height="850" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="alpha"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feOffset dy="18"/>
+      <feComposite in2="alpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 0.16 0"/>
+      <feBlend in2="SourceGraphic" result="shape"/>
+    </filter>
+    <filter id="phoneShadow" x="1135" y="500" width="365" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="blur"/>
+      <feOffset dy="12"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.05 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.24 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" rx="34" fill="url(#background)"/>
+  <circle cx="1470" cy="106" r="205" fill="#DCE8A8" fill-opacity=".26"/>
+  <circle cx="115" cy="905" r="245" fill="#D5E4D6" fill-opacity=".48"/>
+  <path d="M75 737C188 667 270 713 341 813C251 849 159 845 75 811V737Z" fill="#C5D8C1" fill-opacity=".55"/>
+  <path d="M98 814C184 780 250 754 318 727" stroke="#A9C3A6" stroke-width="3" stroke-linecap="round"/>
+
+  <g transform="translate(104 113)">
+    <rect width="64" height="64" rx="19" fill="#204B3B"/>
+    <circle cx="30" cy="30" r="16" stroke="#E7EDC5" stroke-width="2.5"/>
+    <path d="M23 35c1-8 7-14 16-14 .2 9-5 16-13 17-1-.5-2-1.3-3-3Z" fill="#C4DC98"/>
+    <path d="m26 35 10-9" stroke="#204B3B" stroke-width="2" stroke-linecap="round"/>
+    <path d="m41 41 9 9" stroke="#E7EDC5" stroke-width="4" stroke-linecap="round"/>
+    <text x="79" y="34" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="-1">EcoLens</text>
+    <rect x="208" y="12" width="39" height="23" rx="11.5" fill="#DCE8A8"/>
+    <text x="227.5" y="28" fill="#204B3B" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">AI</text>
+  </g>
+
+  <rect x="105" y="224" width="215" height="36" rx="18" fill="#E4EBDD"/>
+  <circle cx="126" cy="242" r="5" fill="#4C8C6B"/>
+  <text x="143" y="247" fill="#3C624B" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">AI UNTUK LINGKUNGAN</text>
+
+  <text x="103" y="359" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="-2.5">Kenali sampah.</text>
+  <text x="103" y="433" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="-2.5">Mulai pilah.</text>
+  <text x="106" y="492" fill="#68756D" font-family="Arial, Helvetica, sans-serif" font-size="20">EcoLens AI membantu mengenali jenis sampah</text>
+  <text x="106" y="522" fill="#68756D" font-family="Arial, Helvetica, sans-serif" font-size="20">melalui pemindaian visual yang praktis.</text>
+  <g transform="translate(106 579)">
+    <rect width="174" height="48" rx="24" fill="#204B3B"/>
+    <text x="87" y="30" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">EcoLens AI</text>
+    <path d="M305 13v22M294 24h22" stroke="#9BB18D" stroke-width="2" stroke-linecap="round"/>
+    <text x="333" y="29" fill="#4A6252" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Deteksi &amp; klasifikasi sampah</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="505" y="106" width="976" height="724" rx="25" fill="#FFFFFF"/>
+    <path d="M530 106h926a25 25 0 0 1 25 25v53H505v-53a25 25 0 0 1 25-25Z" fill="#FFFFFF"/>
+    <circle cx="539" cy="142" r="5" fill="#E58A7B"/>
+    <circle cx="558" cy="142" r="5" fill="#E8C06F"/>
+    <circle cx="577" cy="142" r="5" fill="#7DAE81"/>
+    <rect x="875" y="128" width="305" height="28" rx="14" fill="#F2F4F0"/>
+    <circle cx="893" cy="142" r="4" fill="#9AA99D"/>
+    <rect x="906" y="139" width="126" height="6" rx="3" fill="#C8D1C9"/>
+
+    <path d="M530 184h207v621H530a25 25 0 0 1-25-25V209a25 25 0 0 1 25-25Z" fill="#204B3B"/>
+    <g transform="translate(553 211)">
+      <rect width="35" height="35" rx="11" fill="#DCE8A8"/>
+      <circle cx="16" cy="16" r="9" stroke="#204B3B" stroke-width="1.7"/>
+      <path d="M12 19c1-5 4-8 9-9 0 6-3 10-8 11l-1-2Z" fill="#4C8C6B"/>
+      <path d="m22 22 5 5" stroke="#204B3B" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="45" y="23" fill="#F5F8F4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">EcoLens AI</text>
+    </g>
+    <text x="555" y="293" fill="#AFC6B3" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6">MENU UTAMA</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600">
+      <rect x="545" y="311" width="166" height="44" rx="12" fill="#37664F"/>
+      <rect x="561" y="326" width="13" height="13" rx="3" stroke="#E7EDC5" stroke-width="1.7"/>
+      <path d="M564 332h7M567.5 328.5v7" stroke="#E7EDC5" stroke-width="1.4" stroke-linecap="round"/>
+      <text x="584" y="338" fill="#FFFFFF">Pemindaian</text>
+      <circle cx="568" cy="388" r="7" stroke="#AFC6B3" stroke-width="1.5"/>
+      <path d="M565 388h6M568 385v6" stroke="#AFC6B3" stroke-width="1.3" stroke-linecap="round"/>
+      <text x="584" y="393" fill="#D7E4DC">Analisis data</text>
+      <path d="M562 434h12M562 439h12M562 444h8" stroke="#AFC6B3" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="584" y="442" fill="#D7E4DC">Panduan pilah</text>
+    </g>
+    <path d="M553 755h111" stroke="#527763" stroke-width="1"/>
+    <circle cx="567" cy="779" r="11" fill="#759578"/>
+    <path d="M563 781c2-5 5-7 9-7 0 6-3 9-7 9l-2-2Z" fill="#DCE8A8"/>
+    <text x="586" y="784" fill="#D7E4DC" font-family="Arial, Helvetica, sans-serif" font-size="11">Edukasi pemilahan</text>
+
+    <text x="767" y="236" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Pindai sampah</text>
+    <text x="767" y="260" fill="#748078" font-family="Arial, Helvetica, sans-serif" font-size="12">Unggah foto untuk mengenali kategorinya</text>
+    <rect x="767" y="281" width="457" height="354" rx="18" fill="url(#screen)"/>
+    <circle cx="1158" cy="344" r="74" fill="#F9F8EF" fill-opacity=".76"/>
+    <circle cx="852" cy="540" r="56" fill="#C8DCC5" fill-opacity=".55"/>
+    <path d="M768 557c69-43 123-27 188-4 82 29 163 16 268-34v116H767V557Z" fill="#D0DFC9"/>
+    <path d="M768 588c119-36 209-15 285 2 62 14 112 4 171-15v59H767v-46Z" fill="#B5CDB6"/>
+    <path d="M806 581c93 3 182 3 314 0" stroke="#A7BDA8" stroke-width="2" stroke-linecap="round"/>
+
+    <path d="M996 380c0-11 8-20 19-20h35c11 0 19 9 19 20v16l13 17v150c0 18-14 32-32 32h-35c-18 0-32-14-32-32V413l13-17v-16Z" fill="url(#bottle)"/>
+    <path d="M1014 365v-16c0-6 5-11 11-11h14c6 0 11 5 11 11v16" stroke="#4F9672" stroke-width="7"/>
+    <rect x="1008" y="447" width="56" height="59" rx="8" fill="#E7EDC5" fill-opacity=".88"/>
+    <path d="M1019 463h33M1019 474h27M1019 485h30" stroke="#8CAD86" stroke-width="3" stroke-linecap="round"/>
+    <path d="M977 421h-13v-13M1088 421h13v-13M977 526h-13v13M1088 526h13v13" stroke="#285D46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="965" y="397" width="135" height="147" rx="13" stroke="#285D46" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <path d="m1157 491 31-20 36 11 8 48-30 20-40-13-5-46Z" fill="#C4A66B"/>
+    <path d="m1157 491 36 14 39-23M1193 505l9 45" stroke="#E8D3A7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M866 485c-19-24-16-48 5-68 4 24 2 44-5 68ZM875 488c14-27 35-36 61-28-18 17-37 27-61 28Z" fill="#6F9A6E"/>
+    <path d="M870 492c5-17 8-34 7-52M872 490c15-13 28-22 44-27" stroke="#497754" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="976" y="380" width="112" height="27" rx="8" fill="#285D46"/>
+    <circle cx="989" cy="393.5" r="4" fill="#DCE8A8"/>
+    <text x="999" y="398" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700">OBJEK TERPILIH</text>
+
+    <rect x="767" y="655" width="457" height="78" rx="15" fill="#F5F7F2"/>
+    <circle cx="801" cy="694" r="20" fill="#E0EBD9"/>
+    <path d="M793 695c1-9 7-15 17-16 0 10-5 17-14 18l-3-2Z" fill="#4C8C6B"/>
+    <path d="m797 696 9-9" stroke="#E0EBD9" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="835" y="688" fill="#778279" font-family="Arial, Helvetica, sans-serif" font-size="11">HASIL KLASIFIKASI</text>
+    <text x="835" y="710" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Plastik</text>
+    <rect x="1117" y="679" width="84" height="30" rx="15" fill="#E5EDDB"/>
+    <text x="1159" y="698" fill="#37664F" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Kenali</text>
+  </g>
+
+  <g filter="url(#phoneShadow)">
+    <rect x="1191" y="526" width="253" height="418" rx="37" fill="url(#phone)" stroke="#FFFFFF" stroke-width="5"/>
+    <rect x="1204" y="541" width="227" height="388" rx="27" fill="#F5F6F0"/>
+    <rect x="1275" y="550" width="86" height="17" rx="8.5" fill="#1C3027"/>
+    <text x="1227" y="592" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Hasil pemindaian</text>
+    <text x="1227" y="612" fill="#7A857D" font-family="Arial, Helvetica, sans-serif" font-size="10">Sampah teridentifikasi</text>
+    <rect x="1221" y="632" width="194" height="184" rx="17" fill="#E5EDE1"/>
+    <circle cx="1361" cy="673" r="32" fill="#F6F4E9"/>
+    <path d="M1285 759c0-7 5-12 12-12h30c7 0 12 5 12 12v9l10 13v41c0 10-8 18-18 18h-37c-10 0-18-8-18-18v-41l9-13v-9Z" fill="#72A985"/>
+    <path d="M1296 748v-12c0-4 3-7 7-7h17c4 0 7 3 7 7v12" stroke="#548366" stroke-width="5"/>
+    <rect x="1293" y="787" width="38" height="29" rx="5" fill="#DAE8C4"/>
+    <path d="M1247 798h-7v-8M1378 798h7v-8M1247 838h-7v8M1378 838h7v-8" stroke="#285D46" stroke-width="2" stroke-linecap="round"/>
+    <rect x="1238" y="780" width="147" height="73" rx="10" stroke="#285D46" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="1240" y="765" width="93" height="20" rx="6" fill="#285D46"/>
+    <text x="1286.5" y="779" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" text-anchor="middle">PLASTIK</text>
+    <text x="1227" y="852" fill="#738078" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" letter-spacing=".8">SARAN PEMILAHAN</text>
+    <text x="1227" y="874" fill="#1D2B24" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">Pisahkan sesuai jenisnya</text>
+    <rect x="1227" y="892" width="181" height="23" rx="11.5" fill="#204B3B"/>
+    <text x="1317.5" y="908" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" text-anchor="middle">PILAH LEBIH BIJAK</text>
+  </g>
+
+  <text x="105" y="920" fill="#718078" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing=".5">TEKNOLOGI VISUAL UNTUK KEBIASAAN PILAH YANG LEBIH BAIK</text>
+</svg>

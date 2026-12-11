@@ -28,7 +28,7 @@ Jalankan dari akar proyek dengan Python 3.10+:
 
 ```powershell
 python -m pip install -r requirements-train.txt
-python -m src.prepare_data --max-publik 300
+python -m src.prepare_data --max-publik 300 --include-taco
 python -m src.train --epochs 5 --max-per-class 300 --batch-size 32 --device cpu
 python -m src.analyze_public
 python -m src.export_onnx

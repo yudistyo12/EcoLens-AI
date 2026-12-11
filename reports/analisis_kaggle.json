@@ -47,132 +47,132 @@
     ]
   },
   "manifest_sampel_model": {
-    "jumlah_foto": 1800,
+    "jumlah_foto": 2763,
     "jumlah_per_kelas_dan_split": {
       "plastik": {
-        "train": 210,
-        "val": 45,
-        "test": 45
+        "train": 690,
+        "val": 148,
+        "test": 148
       },
       "kertas_kardus": {
-        "train": 210,
-        "val": 45,
-        "test": 45
+        "train": 274,
+        "val": 59,
+        "test": 58
       },
       "logam": {
-        "train": 210,
-        "val": 45,
-        "test": 45
+        "train": 298,
+        "val": 64,
+        "test": 64
       },
       "kaca": {
-        "train": 210,
-        "val": 45,
-        "test": 45
+        "train": 225,
+        "val": 48,
+        "test": 49
       },
       "organik": {
-        "train": 210,
+        "train": 211,
         "val": 45,
         "test": 45
       },
       "residu": {
-        "train": 210,
-        "val": 45,
-        "test": 45
+        "train": 236,
+        "val": 51,
+        "test": 50
       }
     },
     "catatan": "Manifest dibatasi/sampling untuk pelatihan; jumlahnya bukan prevalensi sampah di lingkungan nyata."
   },
   "evaluasi_model_publik": {
-    "jumlah_foto_uji": 270,
-    "accuracy": 0.9,
+    "jumlah_foto_uji": 414,
+    "accuracy": 0.8043478260869565,
     "per_kelas": {
       "plastik": {
-        "precision": 0.8947368421052632,
-        "recall": 0.7555555555555555,
-        "f1": 0.8192771084337349,
-        "support": 45
+        "precision": 0.8306451612903226,
+        "recall": 0.6959459459459459,
+        "f1": 0.7573529411764706,
+        "support": 148
       },
       "kertas_kardus": {
-        "precision": 0.8958333333333334,
-        "recall": 0.9555555555555556,
-        "f1": 0.9247311827956989,
-        "support": 45
+        "precision": 0.6666666666666666,
+        "recall": 0.8275862068965517,
+        "f1": 0.7384615384615385,
+        "support": 58
       },
       "logam": {
-        "precision": 0.8235294117647058,
-        "recall": 0.9333333333333333,
-        "f1": 0.875,
-        "support": 45
+        "precision": 0.7714285714285715,
+        "recall": 0.84375,
+        "f1": 0.8059701492537313,
+        "support": 64
       },
       "kaca": {
-        "precision": 0.9512195121951219,
-        "recall": 0.8666666666666667,
-        "f1": 0.9069767441860465,
-        "support": 45
+        "precision": 0.8936170212765957,
+        "recall": 0.8571428571428571,
+        "f1": 0.875,
+        "support": 49
       },
       "organik": {
-        "precision": 1.0,
-        "recall": 0.9777777777777777,
-        "f1": 0.9887640449438202,
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1": 0.989010989010989,
         "support": 45
       },
       "residu": {
-        "precision": 0.8541666666666666,
-        "recall": 0.9111111111111111,
-        "f1": 0.8817204301075269,
-        "support": 45
+        "precision": 0.7454545454545455,
+        "recall": 0.82,
+        "f1": 0.780952380952381,
+        "support": 50
       }
     },
     "macro_avg": {
-      "precision": 0.9032476276775152,
-      "recall": 0.9,
-      "f1": 0.8994115850778046
+      "precision": 0.8143454726136533,
+      "recall": 0.8407375016642259,
+      "f1": 0.824457999809185
     },
     "confusion_matrix": [
       [
-        34,
-        2,
+        103,
+        19,
+        11,
         4,
         1,
-        0,
-        4
+        10
       ],
       [
-        0,
-        43,
-        0,
+        7,
+        48,
+        1,
         0,
         0,
         2
       ],
       [
+        7,
         1,
+        54,
         1,
-        42,
-        1,
         0,
-        0
-      ],
-      [
-        2,
-        0,
-        4,
-        39,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        44,
         1
       ],
       [
-        1,
+        4,
+        0,
         2,
-        1,
+        42,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        3,
+        4,
+        2,
         0,
         0,
         41
@@ -180,19 +180,19 @@
     ]
   },
   "insight_terhitung": [
-    "Pada 270 foto uji, accuracy model 90.0% dan macro F1 89.9%.",
-    "Recall terendah terdapat pada kelas plastik (75.6%).",
-    "Pasangan salah-klasifikasi terbanyak: label kaca diprediksi logam (4 foto uji)."
+    "Pada 414 foto uji, accuracy model 80.4% dan macro F1 82.4%.",
+    "Recall terendah terdapat pada kelas plastik (69.6%).",
+    "Pasangan salah-klasifikasi terbanyak: label plastik diprediksi kertas_kardus (19 foto uji)."
   ],
   "kandidat_rekomendasi": [
     {
       "judul": "Tinjau kelas dengan recall terendah",
-      "dasar": "Recall terendah terdapat pada kelas plastik (75.6%).",
+      "dasar": "Recall terendah terdapat pada kelas plastik (69.6%).",
       "usulan_kandidat": "Periksa contoh salah-klasifikasi kelas tersebut dan uji perbaikan data/pelatihan sebelum menetapkan solusi."
     },
     {
       "judul": "Tinjau pasangan kelas yang paling sering tertukar",
-      "dasar": "Pasangan salah-klasifikasi terbanyak: label kaca diprediksi logam (4 foto uji).",
+      "dasar": "Pasangan salah-klasifikasi terbanyak: label plastik diprediksi kertas_kardus (19 foto uji).",
       "usulan_kandidat": "Tinjau kemiripan visual dan panduan label pasangan kelas ini, lalu bandingkan metrik setelah perbaikan."
     }
   ],
